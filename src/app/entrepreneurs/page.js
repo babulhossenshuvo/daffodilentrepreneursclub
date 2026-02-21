@@ -8,7 +8,6 @@ import Link from "next/link";
 
 export default function EntrepreneursPage() {
     const [businesses, setBusinesses] = useState([]);
-    const [filteredBusinesses, setFilteredBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
@@ -23,7 +22,6 @@ export default function EntrepreneursPage() {
         // Simulate data loading
         const timer = setTimeout(() => {
             setBusinesses(entrepreneursData);
-            setFilteredBusinesses(entrepreneursData);
             setLoading(false);
         }, 500);
 
@@ -31,20 +29,14 @@ export default function EntrepreneursPage() {
     }, []);
 
     // Filter Logic
-    useEffect(() => {
-        let result = businesses;
+    const filteredBusinesses = businesses.filter(member => {
+        const matchesCategory = selectedCategory === "All" || member.Business?.Category === selectedCategory;
+        const matchesBrand = selectedBrand === "All" || member.Business?.Name === selectedBrand;
 
-        if (selectedCategory && selectedCategory !== "All") {
-            result = result.filter(member => member.Business?.Category === selectedCategory);
-        }
-
-        if (selectedBrand && selectedBrand !== "All") {
-            result = result.filter(member => member.Business?.Name === selectedBrand);
-        }
-
+        let matchesSearch = true;
         if (searchTerm) {
             const lowerTerm = searchTerm.toLowerCase();
-            result = result.filter(member =>
+            matchesSearch =
                 member.Name?.toLowerCase().includes(lowerTerm) ||
                 (member.id && member.id.toString().includes(lowerTerm)) ||
                 (member["Student ID"] && member["Student ID"].toLowerCase().includes(lowerTerm)) ||
@@ -52,13 +44,11 @@ export default function EntrepreneursPage() {
                 member.Position?.toLowerCase().includes(lowerTerm) ||
                 member.Business?.Name?.toLowerCase().includes(lowerTerm) ||
                 member.Business?.Description?.toLowerCase().includes(lowerTerm) ||
-                member.Business?.Category?.toLowerCase().includes(lowerTerm)
-            );
+                member.Business?.Category?.toLowerCase().includes(lowerTerm);
         }
 
-        setFilteredBusinesses(result);
-        setCurrentPage(1); // Reset to first page on filter change
-    }, [searchTerm, selectedCategory, selectedBrand, businesses]);
+        return matchesCategory && matchesBrand && matchesSearch;
+    });
 
     // Pagination Calculations
     const indexOfLastItem = currentPage * itemsPerPage;
@@ -122,7 +112,10 @@ export default function EntrepreneursPage() {
                                     type="text"
                                     placeholder="Search by ID, Name, or Company..."
                                     value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onChange={(e) => {
+                                        setSearchTerm(e.target.value);
+                                        setCurrentPage(1);
+                                    }}
                                     className="w-full pl-12 pr-4 py-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffc107]/20 focus:border-[#ffc107] transition-all font-medium text-slate-700"
                                 />
                             </div>
@@ -131,7 +124,10 @@ export default function EntrepreneursPage() {
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <select
                                     value={selectedCategory}
-                                    onChange={(e) => setSelectedCategory(e.target.value)}
+                                    onChange={(e) => {
+                                        setSelectedCategory(e.target.value);
+                                        setCurrentPage(1);
+                                    }}
                                     className="px-6 py-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffc107]/20 focus:border-[#ffc107] transition-all font-medium text-slate-700 cursor-pointer min-w-[200px]"
                                 >
                                     <option value="All">All Categories</option>
@@ -141,7 +137,10 @@ export default function EntrepreneursPage() {
                                 </select>
                                 <select
                                     value={selectedBrand}
-                                    onChange={(e) => setSelectedBrand(e.target.value)}
+                                    onChange={(e) => {
+                                        setSelectedBrand(e.target.value);
+                                        setCurrentPage(1);
+                                    }}
                                     className="px-6 py-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffc107]/20 focus:border-[#ffc107] transition-all font-medium text-slate-700 cursor-pointer min-w-[200px]"
                                 >
                                     <option value="All">All Companies</option>

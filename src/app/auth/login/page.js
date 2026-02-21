@@ -10,8 +10,6 @@ import { Eye, EyeOff, Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/forms/Input";
 import { useRouter } from "next/navigation";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase/config";
 
 const loginSchema = z.object({
     email: z.string().email("Invalid email").refine(

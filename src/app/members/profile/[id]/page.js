@@ -187,7 +187,7 @@ export default function MemberProfile({ params }) {
                                         <Briefcase className="w-8 h-8 text-slate-300" />
                                     </div>
                                     <h3 className="text-lg font-medium text-slate-900 mb-1">No Business Listed</h3>
-                                    <p className="text-slate-500 text-sm">This member hasn't listed a startup venture yet.</p>
+                                    <p className="text-slate-500 text-sm">This member hasn&apos;t listed a startup venture yet.</p>
                                 </div>
                             )}
                         </div>

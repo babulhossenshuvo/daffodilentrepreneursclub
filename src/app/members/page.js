@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { collection, query, where, getDocs, orderBy, limit } from "firebase/firestore";
-import { db } from "@/lib/firebase/config";
+// Firebase removed
 import { Search, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function MembersPage() {
@@ -16,32 +15,21 @@ export default function MembersPage() {
     const [itemsPerPage, setItemsPerPage] = useState(10);
 
     useEffect(() => {
-        const fetchMembers = async () => {
-            try {
-                // Fetching up to 1000 members for client-side pagination
-                const q = query(
-                    collection(db, "users"),
-                    where("status", "==", "active"),
-                    orderBy("createdAt", "desc"),
-                    limit(1000)
-                );
-                const snapshot = await getDocs(q);
-                const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                setMembers(data);
-            } catch (error) {
-                console.error("Error fetching members:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchMembers();
+        // Mock data
+        const timer = setTimeout(() => {
+            const data = [
+                { id: "1", fullName: "John Doe", department: "CSE", studentId: "123-45-678", role: "admin", status: "active" },
+                { id: "2", fullName: "Jane Smith", department: "BBA", studentId: "987-65-432", role: "member", status: "active" },
+                { id: "3", fullName: "David Lee", department: "EEE", studentId: "555-12-345", role: "board", status: "active" },
+                { id: "4", fullName: "Sarah Connor", department: "SWE", studentId: "777-88-999", role: "member", status: "active" }
+            ];
+            setMembers(data);
+            setLoading(false);
+        }, 500);
+        return () => clearTimeout(timer);
     }, []);
 
     // Reset page on search
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [searchTerm]);
 
     const filteredMembers = members.filter(member =>
         member.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -75,7 +63,10 @@ export default function MembersPage() {
                             placeholder="Search by name, department, ID..."
                             className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-medium custom-search-input"
                             value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
+                            onChange={(e) => {
+                                setSearchTerm(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         />
                     </div>
 
@@ -149,8 +140,8 @@ export default function MembersPage() {
                                                     key={pageNum}
                                                     onClick={() => paginate(pageNum)}
                                                     className={`w-10 h-10 rounded-lg text-sm font-bold transition-all ${currentPage === pageNum
-                                                            ? "bg-slate-900 text-white shadow-lg shadow-slate-900/20"
-                                                            : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
+                                                        ? "bg-slate-900 text-white shadow-lg shadow-slate-900/20"
+                                                        : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
                                                         }`}
                                                 >
                                                     {pageNum}

@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { collection, query, getDocs, orderBy, where, Timestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase/config";
+// Firebase removed
 import { Loader2, Calendar, MapPin, Clock, ArrowDown, History } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,43 +14,21 @@ export default function EventsPage() {
     const [activeTab, setActiveTab] = useState("upcoming");
 
     useEffect(() => {
-        const fetchEvents = async () => {
-            try {
-                // Fetch all events sorted by date
-                const q = query(collection(db, "events"), orderBy("date", "desc")); // Get latest first
-                const snapshot = await getDocs(q);
+        // Mock data
+        const timer = setTimeout(() => {
+            const upcoming = [
+                { id: "1", title: "Startup Weekend 2025", date: "2025-05-15", description: "Launch your startup in 54 hours.", type: "Workshop", status: "Open", time: "10:00 AM", location: "DIU Auditorium" },
+                { id: "2", title: "Tech Talk: AI Future", date: "2025-06-20", description: "Discussing the future of AI in business.", type: "Seminar", status: "Open", time: "3:00 PM", location: "Seminar Hall" }
+            ];
+            const past = [
+                { id: "3", title: "Winter Hackathon 2024", date: "2024-12-10", description: "Annual coding competition.", type: "Competition", status: "Closed", time: "9:00 AM", location: "Lab Complex" }
+            ];
 
-                const now = new Date();
-                const upcoming = [];
-                const past = [];
-
-                snapshot.docs.forEach(doc => {
-                    const data = doc.data();
-                    const eventDate = new Date(data.date);
-                    const event = { id: doc.id, ...data };
-
-                    if (eventDate >= now) {
-                        upcoming.push(event);
-                    } else {
-                        past.push(event);
-                    }
-                });
-
-                // Upcoming should be nearest date first (ascending)
-                upcoming.sort((a, b) => new Date(a.date) - new Date(b.date));
-                // Past should be latest date first (descending) - already handled by query but good to ensure
-                past.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-                setUpcomingEvents(upcoming);
-                setPastEvents(past);
-            } catch (error) {
-                console.error("Error fetching events:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchEvents();
+            setUpcomingEvents(upcoming);
+            setPastEvents(past);
+            setLoading(false);
+        }, 500);
+        return () => clearTimeout(timer);
     }, []);
 
     const displayEvents = activeTab === "upcoming" ? upcomingEvents : pastEvents;
@@ -115,8 +92,8 @@ export default function EventsPage() {
                         <button
                             onClick={() => setActiveTab("upcoming")}
                             className={`px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2 ${activeTab === "upcoming"
-                                    ? "bg-primary text-white shadow-lg shadow-orange-500/20"
-                                    : "text-slate-500 hover:text-slate-800"
+                                ? "bg-primary text-white shadow-lg shadow-orange-500/20"
+                                : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             <Calendar className="w-4 h-4" />
@@ -125,8 +102,8 @@ export default function EventsPage() {
                         <button
                             onClick={() => setActiveTab("past")}
                             className={`px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2 ${activeTab === "past"
-                                    ? "bg-slate-800 text-white shadow-lg shadow-slate-900/20"
-                                    : "text-slate-500 hover:text-slate-800"
+                                ? "bg-slate-800 text-white shadow-lg shadow-slate-900/20"
+                                : "text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             <History className="w-4 h-4" />

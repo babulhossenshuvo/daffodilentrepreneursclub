@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Facebook, Linkedin, Youtube, MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { Facebook, Linkedin, Youtube, MapPin, Phone, Mail, ExternalLink } from "lucide-react";
 
 export function Footer() {
     const currentYear = new Date().getFullYear();
@@ -85,21 +85,24 @@ export function Footer() {
                 {/* Footer Bottom */}
                 <div className="border-t border-gray-100 mt-10 pt-8 flex flex-col md:flex-row items-center justify-center gap-x-6 gap-y-4 text-center text-[13px] text-gray-500 font-medium tracking-wide">
                     <p className="flex items-center gap-1.5">
-                        <span className="text-lg leading-none mt-1">©</span> 2026 <span className="font-bold text-gray-900">Daffodil Entrepreneurs Club</span>. All Rights Reserved.
+                        <span className="text-lg leading-none mt-1">©</span> {currentYear} <span className="font-bold text-gray-900">Daffodil Entrepreneurs Club</span>. All Rights Reserved.
                     </p>
 
-                    <span className="hidden md:inline-block text-gray-200 h-4 w-px bg-gray-200"></span>
+                    <span className="hidden md:inline-block h-4 w-px bg-gray-200"></span>
 
-                    <div className="flex items-center gap-2 group">
+                    <div className="flex items-center gap-2">
                         <span className="text-gray-400">Developed by</span>
                         <a
-                            href="https://www.facebook.com/babulhossen.me/"
+                            href="https://babulhossen.vercel.app/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="relative font-bold text-gray-900 group-hover:text-primary transition-colors flex items-center gap-1"
+                            className="group relative inline-flex items-center gap-1.5 font-bold text-gray-900 hover:text-primary transition-colors duration-200"
                         >
-                            Babul Hossen
-                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                            <span className="relative">
+                                Babul Hossen
+                                <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] rounded-full bg-gradient-to-r from-primary to-orange-400 transition-all duration-300 group-hover:w-full" />
+                            </span>
+                            <ExternalLink className="w-3 h-3 opacity-40 group-hover:opacity-100 group-hover:text-primary transition-all duration-200" />
                         </a>
                     </div>
                 </div>

@@ -2,41 +2,27 @@
 
 import { useState, useEffect } from "react";
 import { Search, CheckCircle, XCircle, FileText, ExternalLink, Loader2 } from "lucide-react";
-import { collection, query, where, onSnapshot, doc, updateDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase/config";
-
 export default function BusinessApprovals() {
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Query only pending businesses
-        const q = query(
-            collection(db, "businesses"),
-            where("status", "==", "pending")
-        );
-
-        const unsubscribe = onSnapshot(q, (snapshot) => {
-            const bizData = snapshot.docs.map(doc => ({
-                id: doc.id,
-                ...doc.data()
-            }));
-            setBusinesses(bizData);
+        // Mock data since Firebase is removed
+        const timer = setTimeout(() => {
+            const mockBusinesses = [
+                { id: "1", name: "TechStart", founderName: "Alice", category: "Tech", description: "AI startup", status: "pending" },
+                { id: "2", name: "GreenAgro", founderName: "Bob", category: "Agro", description: "Sustainable farming", status: "pending" },
+            ];
+            setBusinesses(mockBusinesses);
             setLoading(false);
-        });
-
-        return () => unsubscribe();
+        }, 500);
+        return () => clearTimeout(timer);
     }, []);
 
     const handleStatusUpdate = async (bizId, newStatus) => {
-        try {
-            await updateDoc(doc(db, "businesses", bizId), {
-                status: newStatus
-            });
-        } catch (error) {
-            console.error("Error updating status:", error);
-            alert("Failed to update status");
-        }
+        // Mock update
+        setBusinesses(prev => prev.filter(b => b.id !== bizId));
+        alert(`Business ${newStatus}! (Mock action)`);
     };
 
     if (loading) {

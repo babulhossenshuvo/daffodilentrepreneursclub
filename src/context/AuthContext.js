@@ -1,42 +1,42 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut as firebaseSignOut } from "firebase/auth";
-import { auth } from "@/lib/firebase/config";
+import { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 const AuthContext = createContext({});
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+    // Mock user for development
+    // Set to null to test logged-out state, or an object to test logged-in state
+    const [user, setUser] = useState({
+        uid: "mock-user-123",
+        email: "admin@diu.edu.bd",
+        displayName: "Mock Admin",
+        // Simulating ID token result for admin check
+        getIdTokenResult: async () => ({
+            claims: { admin: true }
+        })
+    });
+
     const [loading, setLoading] = useState(true);
     const router = useRouter();
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user) {
-                setUser(user);
-            } else {
-                setUser(null);
-            }
+        // Simulate loading delay
+        const timer = setTimeout(() => {
             setLoading(false);
-        });
-
-        return () => unsubscribe();
+        }, 500);
+        return () => clearTimeout(timer);
     }, []);
 
     const logout = async () => {
-        try {
-            await firebaseSignOut(auth);
-            router.push("/auth/login");
-        } catch (error) {
-            console.error("Error signing out:", error);
-        }
+        setUser(null);
+        router.push("/auth/login");
     };
 
     return (
         <AuthContext.Provider value={{ user, loading, logout }}>
-            {!loading && children}
+            {children}
         </AuthContext.Provider>
     );
 };

@@ -2,9 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Search, Filter, MoreHorizontal, CheckCircle, XCircle, Mail, Shield, Loader2 } from "lucide-react";
-import { collection, query, onSnapshot, orderBy } from "firebase/firestore";
-import { db } from "@/lib/firebase/config";
-
 export default function MemberManagement() {
     const [members, setMembers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -12,22 +9,16 @@ export default function MemberManagement() {
     const [filterDept, setFilterDept] = useState("All Departments");
 
     useEffect(() => {
-        // Real-time subscription to users collection
-        const q = query(collection(db, "users"), orderBy("createdAt", "desc"));
-
-        const unsubscribe = onSnapshot(q, (snapshot) => {
-            const usersData = snapshot.docs.map(doc => ({
-                id: doc.id,
-                ...doc.data()
-            }));
-            setMembers(usersData);
+        // Mock data since Firebase is removed
+        const timer = setTimeout(() => {
+            const mockMembers = [
+                { id: "1", fullName: "John Doe", email: "john@diu.edu.bd", department: "CSE", studentId: "123-45-678", role: "admin", status: "active", createdAt: new Date().toISOString() },
+                { id: "2", fullName: "Jane Smith", email: "jane@diu.edu.bd", department: "BBA", studentId: "987-65-432", role: "member", status: "active", createdAt: new Date().toISOString() },
+            ];
+            setMembers(mockMembers);
             setLoading(false);
-        }, (error) => {
-            console.error("Error fetching members:", error);
-            setLoading(false);
-        });
-
-        return () => unsubscribe();
+        }, 500);
+        return () => clearTimeout(timer);
     }, []);
 
     // Filter Logic
@@ -124,8 +115,8 @@ export default function MemberManagement() {
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border capitalize ${member.role === 'board' || member.role === 'admin'
-                                                ? 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800'
-                                                : 'bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700'
+                                            ? 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800'
+                                            : 'bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700'
                                             }`}>
                                             {(member.role === 'board' || member.role === 'admin') && <Shield className="w-3 h-3" />}
                                             {member.role || 'Member'}
@@ -133,8 +124,8 @@ export default function MemberManagement() {
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${member.status === 'active'
-                                                ? 'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                                                : 'bg-yellow-50 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                                            ? 'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                                            : 'bg-yellow-50 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
                                             }`}>
                                             <span className={`w-1.5 h-1.5 rounded-full ${member.status === 'active' ? 'bg-green-500' : 'bg-yellow-500'
                                                 }`}></span>
